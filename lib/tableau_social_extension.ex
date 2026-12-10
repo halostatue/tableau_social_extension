@@ -120,8 +120,8 @@ defmodule TableauSocialExtension do
     The `[include]` directive affects both block and link tags.
 
   - `[order]`: Orders the platforms. By default, platforms are ordered alphabetically.
-    The `[order]` directive specifies an explicit order; platforms not present present
-    will be ordered alphabetically _after_ the named platforms.
+    The `[order]` directive specifies an explicit order; platforms not present will be
+    ordered alphabetically _after_ the named platforms.
 
     If accounts are configured for `github`, `mastodon`, `stack-overflow`, and `youtube`
     then the following will produce the order `mastodon`, `youtube`, `github`, and
@@ -401,7 +401,10 @@ defmodule TableauSocialExtension do
             [account | platform_accounts]
 
           {:error, reason} ->
-            Logger.warning("Platform #{platform} failed to parse #{inspect(account)}: #{reason}; ignoring")
+            Logger.warning(
+              "Platform #{platform} failed to parse #{inspect(account)}: #{reason}; ignoring"
+            )
+
             platform_accounts
         end
       end)
@@ -420,7 +423,9 @@ defmodule TableauSocialExtension do
   defp handle_modifier_conflicts(accounts, page) do
     accounts
     |> Map.keys()
-    |> Enum.map(&Regex.named_captures(~r/(?<type>[-\w]+)(?:\[(?<mod>append|prepend)\])?/, to_string(&1)))
+    |> Enum.map(
+      &Regex.named_captures(~r/(?<type>[-\w]+)(?:\[(?<mod>append|prepend)\])?/, to_string(&1))
+    )
     |> Enum.group_by(& &1["type"], & &1["mod"])
     |> Enum.filter(fn {_k, v} -> Enum.any?(v, &(&1 == "")) && Enum.any?(v, &(&1 != "")) end)
     |> Enum.map(fn {k, v} -> {k, List.delete(v, "")} end)

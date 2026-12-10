@@ -33,17 +33,23 @@ defmodule TableauSocialExtension.ConfigTest do
     end
 
     test "preserves multiple accounts as list" do
-      assert {:ok, %{accounts: accounts}} = Config.config(%{accounts: [github: ["user1", "user2"]]})
+      assert {:ok, %{accounts: accounts}} =
+               Config.config(%{accounts: [github: ["user1", "user2"]]})
+
       assert accounts == %{"github" => [%{"username" => "user1"}, %{"username" => "user2"}]}
     end
 
     test "excludes platforms with false value" do
-      assert {:ok, %{accounts: accounts}} = Config.config(%{accounts: [github: "testuser", linkedin: false]})
+      assert {:ok, %{accounts: accounts}} =
+               Config.config(%{accounts: [github: "testuser", linkedin: false]})
+
       assert accounts == %{"github" => [%{"username" => "testuser"}]}
     end
 
     test "excludes platforms with nil value" do
-      assert {:ok, %{accounts: accounts}} = Config.config(%{accounts: [github: "testuser", linkedin: nil]})
+      assert {:ok, %{accounts: accounts}} =
+               Config.config(%{accounts: [github: "testuser", linkedin: nil]})
+
       assert accounts == %{"github" => [%{"username" => "testuser"}]}
     end
 
@@ -62,7 +68,9 @@ defmodule TableauSocialExtension.ConfigTest do
 
     test "returns error for platform missing required label" do
       assert {:error, error} =
-               Config.config(%{platforms: %{"test" => %{url_template: "https://example.com/{username}"}}})
+               Config.config(%{
+                 platforms: %{"test" => %{url_template: "https://example.com/{username}"}}
+               })
 
       assert error =~ "Platform test missing required label"
     end
@@ -79,7 +87,9 @@ defmodule TableauSocialExtension.ConfigTest do
 
     test "disables platforms with nil and false values in platforms config" do
       # Test that platforms can be disabled in the platforms config itself
-      assert {:ok, %{platforms: platforms}} = Config.config(%{platforms: %{"github" => nil, "linkedin" => false}})
+      assert {:ok, %{platforms: platforms}} =
+               Config.config(%{platforms: %{"github" => nil, "linkedin" => false}})
+
       refute Map.has_key?(platforms, "github")
       refute Map.has_key?(platforms, "linkedin")
     end
@@ -97,7 +107,9 @@ defmodule TableauSocialExtension.ConfigTest do
     test "logs warning and ignores invalid account format" do
       log =
         capture_log(fn ->
-          assert {:ok, %{accounts: accounts}} = Config.config(%{accounts: [mastodon: "invalid-format"]})
+          assert {:ok, %{accounts: accounts}} =
+                   Config.config(%{accounts: [mastodon: "invalid-format"]})
+
           assert accounts == %{}
         end)
 
@@ -122,7 +134,9 @@ defmodule TableauSocialExtension.ConfigTest do
           assert {:ok, %{accounts: accounts}} =
                    Config.config(%{accounts: [github: ["valid-user", 123, "another-user"]]})
 
-          assert accounts == %{"github" => [%{"username" => "valid-user"}, %{"username" => "another-user"}]}
+          assert accounts == %{
+                   "github" => [%{"username" => "valid-user"}, %{"username" => "another-user"}]
+                 }
         end)
 
       assert log =~ "Platform github invalid account: 123"
@@ -178,12 +192,16 @@ defmodule TableauSocialExtension.ConfigTest do
 
   describe "deduplication" do
     test "deduplicates identical parsed accounts" do
-      assert {:ok, %{accounts: accounts}} = Config.config(%{accounts: [github: ["user", "user", "other"]]})
+      assert {:ok, %{accounts: accounts}} =
+               Config.config(%{accounts: [github: ["user", "user", "other"]]})
+
       assert accounts == %{"github" => [%{"username" => "user"}, %{"username" => "other"}]}
     end
 
     test "deduplicates different representations of same account" do
-      assert {:ok, %{accounts: accounts}} = Config.config(%{accounts: [github: ["user", %{"username" => "user"}]]})
+      assert {:ok, %{accounts: accounts}} =
+               Config.config(%{accounts: [github: ["user", %{"username" => "user"}]]})
+
       assert accounts == %{"github" => [%{"username" => "user"}]}
     end
   end

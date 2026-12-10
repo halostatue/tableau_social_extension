@@ -2,7 +2,7 @@ defmodule TableauSocialExtension.MixProject do
   use Mix.Project
 
   @project_url "https://github.com/halostatue/tableau_social_extension"
-  @version "1.0.3"
+  @version "1.0.4"
 
   def project do
     [
@@ -21,8 +21,8 @@ defmodule TableauSocialExtension.MixProject do
       elixirc_paths: elixirc_paths(Mix.env()),
       dialyzer: [
         plt_add_apps: [:mix, :ex_unit],
-        plt_local_path: "priv/plts/project.plt",
-        plt_core_path: "priv/plts/core.plt"
+        plt_local_path: "priv/plts/project",
+        plt_core_path: "priv/plts/core"
       ],
       hex: [
         ignore_advisories: hex_ignore_advisories()
@@ -85,7 +85,10 @@ defmodule TableauSocialExtension.MixProject do
         "CONTRIBUTING.md": [filename: "CONTRIBUTING", title: "Contributing"],
         "CODE_OF_CONDUCT.md": [filename: "CODE_OF_CONDUCT", title: "Code of Conduct"],
         "CHANGELOG.md": [filename: "CHANGELOG", title: "CHANGELOG"],
-        "guides/platform-reference.md": [filename: "platform-reference", title: "Platform Reference"],
+        "guides/platform-reference.md": [
+          filename: "platform-reference",
+          title: "Platform Reference"
+        ],
         "guides/styling.md": [filename: "styling", title: "Styling"],
         "LICENCE.md": [filename: "LICENCE", title: "Licence"],
         "licences/APACHE-2.0.txt": [filename: "APACHE-2.0", title: "Apache License, version 2.0"],
@@ -105,14 +108,6 @@ defmodule TableauSocialExtension.MixProject do
   end
 
   defp hex_ignore_advisories do
-    [
-      # These advisories are ignored because they don't affect this project.
-      "EEF-CVE-2026-54888",
-      "EEF-CVE-2026-53429",
-      "EEF-CVE-2026-53428",
-      "EEF-CVE-2026-54889",
-      "EEF-CVE-2026-53426",
-      "EEF-CVE-2026-53427"
-    ]
+    []
   end
 end

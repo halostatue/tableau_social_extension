@@ -70,20 +70,31 @@ defmodule TableauSocialExtension.SocialBlock do
 
   defp render_platform_group(platform, accounts, config) do
     case Map.fetch(config.platforms, platform) do
-      {:ok, platform_config} -> render_platform_with_config(platform, accounts, platform_config, config)
-      :error -> {:error, [{platform, "Unknown platform in social block"}]}
+      {:ok, platform_config} ->
+        render_platform_with_config(platform, accounts, platform_config, config)
+
+      :error ->
+        {:error, [{platform, "Unknown platform in social block"}]}
     end
   end
 
   defp render_platform_with_config(platform, accounts, platform_config, config) do
     label = platform_config.label
-    dt = {"dt", [{"class", "#{config.css_prefix}-platform-label #{config.css_prefix}-platform-#{platform}"}], [label]}
+
+    dt =
+      {"dt",
+       [
+         {"class",
+          "#{config.css_prefix}-platform-label #{config.css_prefix}-platform-#{platform}"}
+       ], [label]}
 
     {links, errors} = collect_account_links(accounts, platform, config)
 
     if Enum.empty?(errors) do
       dd =
-        {"dd", [{"class", "#{config.css_prefix}-links #{config.css_prefix}-platform-#{platform}"}], Enum.reverse(links)}
+        {"dd",
+         [{"class", "#{config.css_prefix}-links #{config.css_prefix}-platform-#{platform}"}],
+         Enum.reverse(links)}
 
       {:ok, [dt, dd]}
     else

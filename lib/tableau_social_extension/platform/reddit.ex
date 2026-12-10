@@ -5,8 +5,8 @@ defmodule TableauSocialExtension.Platform.Reddit do
   - `u/{username}` (user profile)
   - `r/{subreddit}` (subreddit)
 
-  This handler uses a url_builder function instead of a template because it needs to generate
-  different URL patterns based on the type (user vs subreddit).
+  This handler uses a `url_builder` function instead of a template because it needs to
+  generate different URL patterns based on the type (user vs subreddit).
   """
 
   use TableauSocialExtension.Platform
@@ -72,7 +72,8 @@ defmodule TableauSocialExtension.Platform.Reddit do
   end
 
   def parse_account(account) when is_map(account) do
-    {:error, "Reddit account maps must have a 'type' key (either 'user' or 'subreddit') and a 'name' key"}
+    {:error,
+     "Reddit account maps must have a 'type' key (either 'user' or 'subreddit') and a 'name' key"}
   end
 
   @impl Platform

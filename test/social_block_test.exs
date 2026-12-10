@@ -61,7 +61,9 @@ defmodule TableauSocialExtension.SocialBlockTest do
       assert [{"a", _, _}] = Floki.find(parsed, ~s(a[href="https://github.com/testuser"]))
       assert [{"a", _, _}] = Floki.find(parsed, ~s(a[href="https://example.com/@user"]))
       assert [{"a", _, _}] = Floki.find(parsed, ~s(a[href="https://linkedin.com/in/testprofile"]))
-      assert [{"a", _, _}] = Floki.find(parsed, ~s(a[href="https://bsky.app/profile/test.example.com"]))
+
+      assert [{"a", _, _}] =
+               Floki.find(parsed, ~s(a[href="https://bsky.app/profile/test.example.com"]))
     end
 
     test "applies custom CSS prefix correctly" do
@@ -113,7 +115,10 @@ defmodule TableauSocialExtension.SocialBlockTest do
     end
 
     test "deduplicates different string formats that parse to same account" do
-      parsed = process_page("<dl social-block></dl>", accounts: %{github: ["user", "@user", %{"username" => "user"}]})
+      parsed =
+        process_page("<dl social-block></dl>",
+          accounts: %{github: ["user", "@user", %{"username" => "user"}]}
+        )
 
       assert [_] = Floki.find(parsed, ~s(a[href^="https://github.com/"]))
     end
@@ -277,7 +282,10 @@ defmodule TableauSocialExtension.SocialBlockTest do
     test "allows both append and prepend modifiers for same platform" do
       parsed =
         process_page("<dl social-block></dl>",
-          frontmatter_accounts: %{"github[prepend]" => "first-account", "github[append]" => "last-account"},
+          frontmatter_accounts: %{
+            "github[prepend]" => "first-account",
+            "github[append]" => "last-account"
+          },
           accounts: %{github: ["middle-account"]}
         )
 
@@ -295,7 +303,10 @@ defmodule TableauSocialExtension.SocialBlockTest do
       log =
         capture_log(fn ->
           process_page("<dl social-block></dl>",
-            frontmatter_accounts: %{"github" => "base-account", "github[append]" => "append-account"}
+            frontmatter_accounts: %{
+              "github" => "base-account",
+              "github[append]" => "append-account"
+            }
           )
         end)
 
@@ -344,19 +355,32 @@ defmodule TableauSocialExtension.SocialBlockTest do
 
       # NOTE: this should fail
 
-      assert [{"li", _, [{"strong", _, ["unknown-platform:"]}, " Unknown platform in social block"]}] =
+      assert [
+               {"li", _,
+                [{"strong", _, ["unknown-platform:"]}, " Unknown platform in social block"]}
+             ] =
                Floki.find(parsed, "div.social-error li")
     end
 
     test "shows error for unknown platform in frontmatter and show_errors: true" do
-      parsed = process_page("<dl social-block></dl>", frontmatter_accounts: %{unknown_platform: ["test"]})
+      parsed =
+        process_page("<dl social-block></dl>",
+          frontmatter_accounts: %{unknown_platform: ["test"]}
+        )
 
-      assert [{"li", _, [{"strong", _, ["unknown-platform:"]}, " Unknown platform in social block"]}] =
+      assert [
+               {"li", _,
+                [{"strong", _, ["unknown-platform:"]}, " Unknown platform in social block"]}
+             ] =
                Floki.find(parsed, "div.social-error li")
     end
 
     test "removes block for unknown platform and show_errors: false" do
-      parsed = process_page("<dl social-block></dl>", accounts: %{unknown_platform: ["test"]}, show_errors: false)
+      parsed =
+        process_page("<dl social-block></dl>",
+          accounts: %{unknown_platform: ["test"]},
+          show_errors: false
+        )
 
       assert [] = parsed
     end

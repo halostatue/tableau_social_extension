@@ -77,7 +77,8 @@ Generates definition list with all configured accounts. Each platform gets:
 ```
 
 **Important**: Attribute value is the account identifier itself, not a config
-lookup key. `social-github="user"` uses "user" as the GitHub username directly.
+lookup key. `social-github="user"` uses "user" as the GitHub username
+directly.
 
 For platforms with multiple parsed fields (like Stack Overflow's `id` and
 `username`), you can use lookup keys to select from configured accounts:
@@ -114,8 +115,8 @@ If an account already exists in the list, it's moved to the new position.
 - `[include]: [platform1, platform2]` - Limit which platforms are available
 - `[order]: [platform1, platform2]` - Control platform order in social blocks
 
-See [Platform Reference](guides/platform-reference.md) for complete frontmatter
-documentation.
+See [Platform Reference](guides/platform-reference.md) for complete
+frontmatter documentation.
 
 ## Generated HTML Structure
 
@@ -164,8 +165,8 @@ All classes use configurable prefix (default `"social"`):
 1. **Platform not configured**: Using `<a social-platform>` without
    corresponding account in config generates error in development mode
 
-2. **Invalid account format**: Each platform requires specific format (username,
-   email-style, numeric ID, etc.)
+2. **Invalid account format**: Each platform requires specific format
+   (username, email-style, numeric ID, etc.)
 
 3. **Lookup keys**: Platforms with multiple parsed fields (Stack Overflow,
    Reddit, Fediverse platforms) support lookup keys like
@@ -181,7 +182,9 @@ All classes use configurable prefix (default `"social"`):
 ## Resources
 
 - [Platform Reference](guides/platform-reference.md) - All supported platforms
-  and their account formats; includes section on extending for custom platforms
-- [Styling Guide](guides/styling.md) - Complete HTML structure and CSS examples
+  and their account formats; includes section on extending for custom
+  platforms
+- [Styling Guide](guides/styling.md) - Complete HTML structure and CSS
+  examples
 - [HexDocs](https://hexdocs.pm/tableau_social_extension) - Full API
   documentation

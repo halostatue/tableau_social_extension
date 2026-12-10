@@ -1,7 +1,7 @@
 # Platform Reference
 
-TableauSocialExtension supports a number of different platforms out of the box,
-and can support more with site extension configuration.
+TableauSocialExtension supports a number of different platforms out of the
+box, and can support more with site extension configuration.
 
 ## Supported Platforms
 
@@ -27,41 +27,41 @@ and can support more with site extension configuration.
 | Twitter[^1]    | `twitter`                           |
 | YouTube        | `youtube`                           |
 
-> Pull requests for new platform support will be considered, but there are some
-> platforms that will never be accepted.
+> Pull requests for new platform support will be considered, but there are
+> some platforms that will never be accepted.
 
 [^1]: This is a deliberate choice.
 
 ## Platform Account Configuration
 
-Platform accounts are configured in site configuration under the `:account` key
-or in content frontmatter under the `social_accounts` key. Platform keys are
-normalized from `snake_case` to `kebab-case` (e.g., `stack_overflow` becomes
-`stack-overflow`).
+Platform accounts are configured in site configuration under the `:account`
+key or in content frontmatter under the `social_accounts` key. Platform keys
+are normalized from `snake_case` to `kebab-case` (e.g., `stack_overflow`
+becomes `stack-overflow`).
 
-Accounts may be specified for each platform with a string, an account map, or a
-list of strings or account maps.
+Accounts may be specified for each platform with a string, an account map, or
+a list of strings or account maps.
 
-Account strings are parsed into account maps. For simple platforms, the username
-string is used unmodified[^2] as the `username` value in an account map
-(`%{"username" => "username"}`). More complex platforms may parse the string
-into more complex account maps.
+Account strings are parsed into account maps. For simple platforms, the
+username string is used unmodified[^2] as the `username` value in an account
+map (`%{"username" => "username"}`). More complex platforms may parse the
+string into more complex account maps.
 
 - Fediverse platforms all accept `user@instance.domain` usernames, parsing to
-  `%{"username" => user, "instance"=> "instance.domain"}`. This is in line with
-  how most Fediverse accounts are displayed.
+  `%{"username" => user, "instance"=> "instance.domain"}`. This is in line
+  with how most Fediverse accounts are displayed.
 
 - Stack Overflow accepts `12345/username`, parsing to
-  `%{"id" => 12345, "username" => username}`. This is not a standard format for
-  Stack Overflow, but the user IDs are only visible from a user's profile page
-  URL and are required to build a proper profile page URL.
+  `%{"id" => 12345, "username" => username}`. This is not a standard format
+  for Stack Overflow, but the user IDs are only visible from a user's profile
+  page URL and are required to build a proper profile page URL.
 
 - Reddit accepts both subreddits (`r/subreddit`) and user profiles
   (`u/username`), parsing as `%{"type" => "subreddit", "name" => "subreddit"}`
   and `%{"type" => "user", "name" => "username"}`, respectively.
 
-[^2]: Any leading `@` is removed from string values — `username` and `@username`
-    are treated identically
+[^2]: Any leading `@` is removed from string values — `username` and
+    `@username` are treated identically
 
 All of these configurations are equivalent:
 
@@ -96,8 +96,8 @@ social_accounts:
 
 Frontmatter account configuration by default _replaces_ site configuration for
 platforms specified. The above example would replace any configured accounts
-with `elixir-lang`. A platform may be disabled for a content page by setting the
-value as `false` or `nil`.
+with `elixir-lang`. A platform may be disabled for a content page by setting
+the value as `false` or `nil`.
 
 ```yaml
 social_accounts:
@@ -116,7 +116,8 @@ Accounts may be appended or prepending to the list of accounts by specifying
 present_ in the `platform` account list, it will be removed from the existing
 list and appended or prepended in the order provided.
 
-If we have a site configuration with `elixir-tools` and `elixir-lang` specified
+If we have a site configuration with `elixir-tools` and `elixir-lang`
+specified
 
 ```elixir
 config :tableau, TableauSocialExtension,
@@ -138,12 +139,13 @@ respectively).
 
 #### Platform Filtering
 
-The `[include]` directive limits the platforms that will be included for use in
-the content. This is similar to specifying `{platform}: false` for each platform
-to be excluded, but is more efficient.
+The `[include]` directive limits the platforms that will be included for use
+in the content. This is similar to specifying `{platform}: false` for each
+platform to be excluded, but is more efficient.
 
 If accounts are configured for `github`, `mastodon`, `stack-overflow`, and
-`youtube` then the following will only include `github` and `mastodon` accounts:
+`youtube` then the following will only include `github` and `mastodon`
+accounts:
 
 ```yaml
 social_accounts:
@@ -155,9 +157,9 @@ The `[include]` directive affects both social block and social link tags.
 #### Social Block Platform Ordering
 
 The `[order]` directive specifies the order of platforms in social blocks. By
-default, platforms are ordered alphabetically. The `[order]` directive specifies
-an explicit order; platforms not present present will be ordered alphabetically
-_after_ the named platforms.
+default, platforms are ordered alphabetically. The `[order]` directive
+specifies an explicit order; platforms not present will be ordered
+alphabetically _after_ the named platforms.
 
 If accounts are configured for `github`, `mastodon`, `stack-overflow`, and
 `youtube` then the following will produce the order `mastodon`, `youtube`,
@@ -211,8 +213,8 @@ the `TableauSocialExtension.Platform` behaviour.
 The `url_template` (`url_template/0` callback) and `default_link_text`
 (`default_link_text/0` callback) return template strings with `{field}` syntax
 where the `field` corresponds to keys in the `t:account/0` map returned by
-`parse_account/1`. Template fields which do not have a matching key will remain
-unmodified.
+`parse_account/1`. Template fields which do not have a matching key will
+remain unmodified.
 
 If we assume an account map of `%{"username" => "someuser"}`, then
 `https://example.com/{username}` becomes `https://example.com/someuser` and
@@ -221,10 +223,10 @@ If we assume an account map of `%{"username" => "someuser"}`, then
 ### Platform Behaviour
 
 The platform behaviour is fully documented in the
-[Platform](m:TableauSocialExtension.Platform) module. The typical way of using a
-handler is to specify it as the value of the platform key — but it may also be
-set as the optional `:handler` key for a platform where optional callbacks in
-the platform behaviour are only required for missing configuration keys.
+[Platform](m:TableauSocialExtension.Platform) module. The typical way of using
+a handler is to specify it as the value of the platform key — but it may also
+be set as the optional `:handler` key for a platform where optional callbacks
+in the platform behaviour are only required for missing configuration keys.
 
 ```elixir
 config :tableau, TableauSocialExtension,
@@ -241,8 +243,8 @@ config :tableau, TableauSocialExtension,
 In the example above, both handlers must implement the required callbacks.
 `MySite.PartialPlatformHandler` only needs to implement either
 `default_link_text/0` or `default_link_text/1`. `MySite.FullPlatformHandler`
-must implement `label/0`, either `url_template/0` or `url_builder/1`, and either
-`default_link_text/0` or `default_link_text/1`.
+must implement `label/0`, either `url_template/0` or `url_builder/1`, and
+either `default_link_text/0` or `default_link_text/1`.
 
 If support for a new Fediverse platform is required, it is recommended to use
 the TableauSocialExtension.Platform.Fediverse helpers where possible.
@@ -295,13 +297,13 @@ end
    ensure that only one of `url_template/0` or `url_builder/1` and only one of
    `default_link_text/0` or `default_link_text/1` is defined.
 
-2. This is a required callback and returns string keys used in account maps for
-   the platform.
+2. This is a required callback and returns string keys used in account maps
+   for the platform.
 
 3. These are required callbacks and **should** be implemented to process both
    string and map configuration, but platforms like Slack may only support map
-   configuration. Partial lookups should be supported if there are multiple keys
-   in the platform account map.
+   configuration. Partial lookups should be supported if there are multiple
+   keys in the platform account map.
 
 4. `label/0` is required only when there is no `label` field in the platform
    configuration.
@@ -309,5 +311,5 @@ end
 5. `url_template/0` (or `url_builder/1`) is required when there is no
    `url_template` or `url_builder` field in the platform configuration.
 
-6. `default_link_text/0` (or `default_link_text/1`) is required when there is no
-   `default_link_text` field in the platform configuration.
+6. `default_link_text/0` (or `default_link_text/1`) is required when there is
+   no `default_link_text` field in the platform configuration.

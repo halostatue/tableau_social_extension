@@ -15,11 +15,13 @@ defmodule TableauSocialExtension.PlatformTest do
     end
 
     test "returns parsed account when parsing a string-keyed map" do
-      assert {:ok, %{"username" => "testuser"}} = Platform.parse_account(:test, %{"username" => "testuser"}, nil)
+      assert {:ok, %{"username" => "testuser"}} =
+               Platform.parse_account(:test, %{"username" => "testuser"}, nil)
     end
 
     test "returns parsed account when parsing an atom-keyed map" do
-      assert {:ok, %{"username" => "testuser"}} = Platform.parse_account(:test, %{username: "testuser"}, nil)
+      assert {:ok, %{"username" => "testuser"}} =
+               Platform.parse_account(:test, %{username: "testuser"}, nil)
     end
 
     test "returns error when passed an empty string" do
@@ -35,17 +37,20 @@ defmodule TableauSocialExtension.PlatformTest do
 
   describe "parse_account/3 with a handler module" do
     test "returns parsed account on success" do
-      assert {:ok, %{"name" => "testuser"}} = Platform.parse_account(:test, "testuser", WorkingHandler)
+      assert {:ok, %{"name" => "testuser"}} =
+               Platform.parse_account(:test, "testuser", WorkingHandler)
     end
 
     test "strips @ prefix before parsing" do
-      assert {:ok, %{"name" => "testuser"}} = Platform.parse_account(:test, "@testuser", WorkingHandler)
+      assert {:ok, %{"name" => "testuser"}} =
+               Platform.parse_account(:test, "@testuser", WorkingHandler)
     end
 
     test "returns error when handler fails (string)" do
       assert {:error, error_msg} = Platform.parse_account(:failing, "testuser", FailingHandler)
 
-      assert error_msg =~ ~s(failing handler FailingHandler failed to parse account "testuser": Parse failed!)
+      assert error_msg =~
+               ~s(failing handler FailingHandler failed to parse account "testuser": Parse failed!)
     end
 
     test "returns error when handler fails (map)" do
@@ -58,7 +63,9 @@ defmodule TableauSocialExtension.PlatformTest do
   describe "substitute_template_fields/2" do
     test "substitutes single field" do
       assert {:ok, "https://example.com/testuser"} =
-               Platform.substitute_template_fields("https://example.com/{username}", %{"username" => "testuser"})
+               Platform.substitute_template_fields("https://example.com/{username}", %{
+                 "username" => "testuser"
+               })
     end
 
     test "substitutes multiple fields" do
@@ -79,7 +86,9 @@ defmodule TableauSocialExtension.PlatformTest do
     test "handles template with no placeholders" do
       template = "https://example.com/static"
       fields = %{"username" => "testuser"}
-      assert {:ok, "https://example.com/static"} = Platform.substitute_template_fields(template, fields)
+
+      assert {:ok, "https://example.com/static"} =
+               Platform.substitute_template_fields(template, fields)
     end
   end
 
@@ -107,9 +116,13 @@ defmodule TableauSocialExtension.PlatformTest do
     end
 
     test "returns error when url_builder returns error" do
-      platforms = %{test: %{label: "Test", url_builder: {FailingUrlBuilder, :build, []}, handler: FailingHand}}
+      platforms = %{
+        test: %{label: "Test", url_builder: {FailingUrlBuilder, :build, []}, handler: FailingHand}
+      }
 
-      assert {:error, error_msg} = Platform.build_url(:test, %{"username" => "testuser"}, platforms)
+      assert {:error, error_msg} =
+               Platform.build_url(:test, %{"username" => "testuser"}, platforms)
+
       assert error_msg =~ "URL builder"
       assert error_msg =~ "failed"
     end

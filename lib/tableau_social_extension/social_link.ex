@@ -15,7 +15,11 @@ defmodule TableauSocialExtension.SocialLink do
   end
 
   defp resolve_social_platform(attrs, config) do
-    case Enum.reduce(attrs, %{errors: [], platforms: %{}}, &resolve_social_platform_attr(&1, &2, config)) do
+    case Enum.reduce(
+           attrs,
+           %{errors: [], platforms: %{}},
+           &resolve_social_platform_attr(&1, &2, config)
+         ) do
       %{errors: [], platforms: platforms} ->
         resolve_platform_lookup(platforms, map_size(platforms))
 
@@ -56,8 +60,11 @@ defmodule TableauSocialExtension.SocialLink do
           |> Enum.map(&elem(&1, 0))
 
         case dups do
-          [] -> {:ok, platform, Map.new(values)}
-          _ -> {:error, "#{platform} has multiple values for lookup keys: #{Enum.join(dups, ", ")}"}
+          [] ->
+            {:ok, platform, Map.new(values)}
+
+          _ ->
+            {:error, "#{platform} has multiple values for lookup keys: #{Enum.join(dups, ", ")}"}
         end
 
       Enum.all?(values, &is_binary/1) ->
@@ -86,7 +93,14 @@ defmodule TableauSocialExtension.SocialLink do
 
   defp resolve_social_platform_attr({_, _}, result, _config), do: result
 
-  defp resolve_attr(%{"platform" => platform, "key" => ""}, result, config, value, _candidate, _attr) do
+  defp resolve_attr(
+         %{"platform" => platform, "key" => ""},
+         result,
+         config,
+         value,
+         _candidate,
+         _attr
+       ) do
     if config.platforms[platform] do
       update_in(result, [:platforms, platform], &[value | &1 || []])
     else
@@ -94,13 +108,23 @@ defmodule TableauSocialExtension.SocialLink do
     end
   end
 
-  defp resolve_attr(%{"platform" => platform, "key" => key}, result, config, value, _candidate, attr) do
+  defp resolve_attr(
+         %{"platform" => platform, "key" => key},
+         result,
+         config,
+         value,
+         _candidate,
+         attr
+       ) do
     cond do
       is_nil(config.platforms[platform]) ->
         update_in(result.errors, &["#{platform} has been disabled" | &1])
 
       value == :default and key in config.platforms[platform].keys ->
-        update_in(result.errors, &["#{platform} lookup key #{key} may not be empty or boolean" | &1])
+        update_in(
+          result.errors,
+          &["#{platform} lookup key #{key} may not be empty or boolean" | &1]
+        )
 
       key in config.platforms[platform].keys ->
         update_in(result, [:platforms, platform], &[{key, value} | &1 || []])
@@ -127,7 +151,12 @@ defmodule TableauSocialExtension.SocialLink do
   defp resolve_account(platform, value, config) do
     case Map.fetch(config.platforms, platform) do
       {:ok, platform_config} ->
-        resolve_platform_account(platform, value, platform_config, Map.get(config.accounts, platform, []))
+        resolve_platform_account(
+          platform,
+          value,
+          platform_config,
+          Map.get(config.accounts, platform, [])
+        )
 
       :error ->
         {:error, "Unknown platform #{platform}"}
@@ -183,7 +212,10 @@ defmodule TableauSocialExtension.SocialLink do
     attrs
     |> List.keydelete("social-#{platform}", 0)
     |> Render.ensure_attribute_value_list("href", [url])
-    |> Render.ensure_attribute_value_list("class", ["#{css_prefix}-link", "#{css_prefix}-platform-#{platform}"])
+    |> Render.ensure_attribute_value_list("class", [
+      "#{css_prefix}-link",
+      "#{css_prefix}-platform-#{platform}"
+    ])
     |> Render.ensure_attribute_value_list("rel", ["nofollow", "noopener", "noreferrer"])
   end
 end

@@ -34,7 +34,9 @@ defmodule TableauSocialExtension.PageCase do
   end
 
   def build_config(opts \\ []) do
-    case TableauSocialExtension.config(Map.merge(%{enabled: true, accounts: %{}, show_errors: true}, Map.new(opts))) do
+    case TableauSocialExtension.config(
+           Map.merge(%{enabled: true, accounts: %{}, show_errors: true}, Map.new(opts))
+         ) do
       {:ok, config} -> config
       {:error, reason} -> raise "Failed to build config: #{reason}"
     end

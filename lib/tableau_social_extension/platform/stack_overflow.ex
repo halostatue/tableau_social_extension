@@ -75,7 +75,8 @@ defmodule TableauSocialExtension.Platform.StackOverflow do
   end
 
   def parse_account(account) when is_map(account) do
-    {:error, "Stack Overflow accounts must have a 'id' positive integer value and should have a 'username' value"}
+    {:error,
+     "Stack Overflow accounts must have a 'id' positive integer value and should have a 'username' value"}
   end
 
   @impl Platform

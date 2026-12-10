@@ -23,8 +23,15 @@ defmodule TableauSocialExtension.Config do
   @default_platforms %{
     "bluesky" => %{label: "Bluesky", url_template: "https://bsky.app/profile/{username}"},
     "facebook" => %{label: "Facebook", url_template: "https://facebook.com/{username}"},
-    "github" => %{label: "GitHub", default_link_text: "@{username}", url_template: "https://github.com/{username}"},
-    "hacker-news" => %{label: "Hacker News", url_template: "https://news.ycombinator.com/user?id={username}"},
+    "github" => %{
+      label: "GitHub",
+      default_link_text: "@{username}",
+      url_template: "https://github.com/{username}"
+    },
+    "hacker-news" => %{
+      label: "Hacker News",
+      url_template: "https://news.ycombinator.com/user?id={username}"
+    },
     "instagram" => %{label: "Instagram", url_template: "https://instagram.com/{username}"},
     "keybase" => %{label: "Keybase", url_template: "https://keybase.io/{username}"},
     "linkedin" => %{label: "LinkedIn", url_template: "https://linkedin.com/in/{username}"},
@@ -170,7 +177,8 @@ defmodule TableauSocialExtension.Config do
         {:ok, Platform.__metadata__(handler)}
 
       {:error, reason} ->
-        {:error, "Platform #{platform} handler #{Macro.to_string(handler)} cannot be loaded: #{inspect(reason)}"}
+        {:error,
+         "Platform #{platform} handler #{Macro.to_string(handler)} cannot be loaded: #{inspect(reason)}"}
     end
   end
 
@@ -210,18 +218,25 @@ defmodule TableauSocialExtension.Config do
     Map.delete(accounts, platform)
   end
 
-  defp normalize_account(platform, account, accounts, config) when is_binary(account) or is_map(account) do
+  defp normalize_account(platform, account, accounts, config)
+       when is_binary(account) or is_map(account) do
     case Platform.parse_account(platform, account, config.handlers[platform]) do
       {:ok, parsed_account} ->
-        Map.put(accounts, platform, Map.get(accounts, platform, []) ++ [parsed_account])
+        account_list = List.flatten(Map.get(accounts, platform, []), [parsed_account])
+
+        Map.put(accounts, platform, account_list)
 
       {:error, reason} ->
-        Logger.warning("Platform #{platform} failed to parse #{inspect(account)}: #{reason}; ignoring")
+        Logger.warning(
+          "Platform #{platform} failed to parse #{inspect(account)}: #{reason}; ignoring"
+        )
+
         accounts
     end
   end
 
-  defp normalize_account(platform, platform_accounts, accounts, config) when is_list(platform_accounts) do
+  defp normalize_account(platform, platform_accounts, accounts, config)
+       when is_list(platform_accounts) do
     Enum.reduce(platform_accounts, accounts, &normalize_account(platform, &1, &2, config))
   end
 

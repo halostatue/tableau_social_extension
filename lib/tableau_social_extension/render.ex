@@ -20,10 +20,10 @@ defmodule TableauSocialExtension.Render do
 
   # Renders configuration errors based on context and configuration.
   #
-  # - For blocks with show_errors: false - logs errors and returns empty string
-  # - For blocks with show_errors: true - renders styled error display
-  # - For links with show_errors: false - logs errors and returns empty string
-  # - For links with show_errors: true - renders clickable span with error details
+  # - For blocks with `show_errors: false` - logs errors and returns empty string
+  # - For blocks with `show_errors: true` - renders styled error display
+  # - For links with `show_errors: false` - logs errors and returns empty string
+  # - For links with `show_errors: true` - renders clickable span with error details
   def render_errors([], _config, _context), do: ""
 
   def render_errors(errors, %{show_errors: false} = config, _context) do
@@ -31,7 +31,8 @@ defmodule TableauSocialExtension.Render do
     ""
   end
 
-  def render_errors(error, config, context) when not is_list(error), do: render_errors([error], config, context)
+  def render_errors(error, config, context) when not is_list(error),
+    do: render_errors([error], config, context)
 
   def render_errors(errors, config, :block) do
     render_block_errors(errors, config)
@@ -67,7 +68,8 @@ defmodule TableauSocialExtension.Render do
        {"ul", [{"style", "margin: 8px 0; padding-left: 20px"}], error_items},
        {"details", [{"style", "margin-top: 8px"}],
         [
-          {"summary", [{"style", "cursor: pointer; color: var(--color-error-accent, #dc3545)"}], ["Debug Information"]},
+          {"summary", [{"style", "cursor: pointer; color: var(--color-error-accent, #dc3545)"}],
+           ["Debug Information"]},
           {"pre",
            [
              {"style",
@@ -105,7 +107,8 @@ defmodule TableauSocialExtension.Render do
           {"ul", [{"style", "margin: 8px 0; padding-left: 20px"}], error_items},
           {"details", [{"style", "margin-top: 8px"}],
            [
-             {"summary", [{"style", "cursor: pointer; color: var(--color-error-accent, #dc3545)"}],
+             {"summary",
+              [{"style", "cursor: pointer; color: var(--color-error-accent, #dc3545)"}],
               ["Debug Information"]},
              {"pre",
               [
@@ -137,7 +140,8 @@ defmodule TableauSocialExtension.Render do
     end
   end
 
-  defp render_error_item({platform, message}), do: {"li", [], [{"strong", [], ["#{platform}:"]}, " #{message}"]}
+  defp render_error_item({platform, message}),
+    do: {"li", [], [{"strong", [], ["#{platform}:"]}, " #{message}"]}
 
   defp render_error_item(message) when is_binary(message), do: {"li", [], [message]}
 

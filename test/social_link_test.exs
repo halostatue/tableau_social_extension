@@ -49,7 +49,8 @@ defmodule TableauSocialExtension.SocialLinkTest do
     end
 
     test "supports keyed attributes for simple platforms" do
-      parsed = process_page(~s(<a social-github="user2">GitHub</a>), accounts: %{github: ["user1"]})
+      parsed =
+        process_page(~s(<a social-github="user2">GitHub</a>), accounts: %{github: ["user1"]})
 
       assert [{"a", _, children}] = Floki.find(parsed, ~s(a[href="https://github.com/user2"]))
       assert "GitHub" == Floki.text(children)
@@ -61,7 +62,9 @@ defmodule TableauSocialExtension.SocialLinkTest do
           accounts: [stack_overflow: ["12345/abcdef"]]
         )
 
-      assert [{"a", _, children}] = Floki.find(parsed, ~s(a[href="https://stackoverflow.com/users/12345/abcdef"]))
+      assert [{"a", _, children}] =
+               Floki.find(parsed, ~s(a[href="https://stackoverflow.com/users/12345/abcdef"]))
+
       assert "Stack Overflow" == Floki.text(children)
     end
 
@@ -72,7 +75,10 @@ defmodule TableauSocialExtension.SocialLinkTest do
         )
 
       assert [{"a", _, children}] =
-               Floki.find(parsed, ~s(a[href="https://stackoverflow.com/users/12345/austin-ziegler"]))
+               Floki.find(
+                 parsed,
+                 ~s(a[href="https://stackoverflow.com/users/12345/austin-ziegler"])
+               )
 
       assert "Profile" == Floki.text(children)
     end
@@ -124,7 +130,8 @@ defmodule TableauSocialExtension.SocialLinkTest do
 
     test "allows complete specification without configuration" do
       parsed =
-        process_page(~s(<a social-github="zenspider">Ryan Davis</a> <a social-github="@github">GitHub</a>),
+        process_page(
+          ~s(<a social-github="zenspider">Ryan Davis</a> <a social-github="@github">GitHub</a>),
           accounts: %{}
         )
 
@@ -141,7 +148,9 @@ defmodule TableauSocialExtension.SocialLinkTest do
           accounts: %{github: ["otheruser"]}
         )
 
-      assert [{"a", _attrs, children}] = Floki.find(parsed, ~s(a[href="https://github.com/testuser"]))
+      assert [{"a", _attrs, children}] =
+               Floki.find(parsed, ~s(a[href="https://github.com/testuser"]))
+
       assert [{"img", [{"src", "/images/github.svg"}], []}] = children
     end
   end

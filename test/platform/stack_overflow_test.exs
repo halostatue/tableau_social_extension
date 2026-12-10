@@ -18,7 +18,9 @@ defmodule TableauSocialExtension.Platform.StackOverflowTest do
   describe "url_builder/1" do
     test "builds URL with id and username" do
       account = %{"id" => 12_345, "username" => "testuser"}
-      assert {:ok, "https://stackoverflow.com/users/12345/testuser"} = StackOverflow.url_builder(account)
+
+      assert {:ok, "https://stackoverflow.com/users/12345/testuser"} =
+               StackOverflow.url_builder(account)
     end
 
     test "builds URL with id only" do
@@ -27,7 +29,8 @@ defmodule TableauSocialExtension.Platform.StackOverflowTest do
     end
 
     test "returns error for invalid account" do
-      assert {:error, "Invalid Stack Overflow account"} = StackOverflow.url_builder(%{"invalid" => "data"})
+      assert {:error, "Invalid Stack Overflow account"} =
+               StackOverflow.url_builder(%{"invalid" => "data"})
     end
   end
 
@@ -43,7 +46,8 @@ defmodule TableauSocialExtension.Platform.StackOverflowTest do
     end
 
     test "returns error for invalid account" do
-      assert {:error, "Invalid Stack Overflow account"} = StackOverflow.default_link_text(%{"invalid" => "data"})
+      assert {:error, "Invalid Stack Overflow account"} =
+               StackOverflow.default_link_text(%{"invalid" => "data"})
     end
   end
 
@@ -59,11 +63,13 @@ defmodule TableauSocialExtension.Platform.StackOverflowTest do
     end
 
     test "parses id/username string" do
-      assert {:ok, %{"id" => 12_345, "username" => "testuser"}} = StackOverflow.parse_account("12345/testuser")
+      assert {:ok, %{"id" => 12_345, "username" => "testuser"}} =
+               StackOverflow.parse_account("12345/testuser")
     end
 
     test "parses id/username string with trailing slash" do
-      assert {:ok, %{"id" => 12_345, "username" => "testuser"}} = StackOverflow.parse_account("12345/testuser/")
+      assert {:ok, %{"id" => 12_345, "username" => "testuser"}} =
+               StackOverflow.parse_account("12345/testuser/")
     end
 
     test "returns error for non-numeric id" do
@@ -78,7 +84,8 @@ defmodule TableauSocialExtension.Platform.StackOverflowTest do
 
     test "handles negative numbers by extracting digits" do
       # The regex \d+ extracts just the digits from -123
-      assert {:ok, %{"id" => 123, "username" => "testuser"}} = StackOverflow.parse_account("-123/testuser")
+      assert {:ok, %{"id" => 123, "username" => "testuser"}} =
+               StackOverflow.parse_account("-123/testuser")
     end
 
     test "parses valid map with string keys and integer id" do
@@ -122,7 +129,9 @@ defmodule TableauSocialExtension.Platform.StackOverflowTest do
 
     test "returns error for invalid id in map" do
       account = %{"id" => "invalid", "username" => "testuser"}
-      assert {:error, "Invalid Stack Overflow 'id' (must be positive integer)"} = StackOverflow.parse_account(account)
+
+      assert {:error, "Invalid Stack Overflow 'id' (must be positive integer)"} =
+               StackOverflow.parse_account(account)
     end
 
     test "returns error for zero id in map" do
@@ -177,14 +186,14 @@ defmodule TableauSocialExtension.Platform.StackOverflowTest do
     end
 
     test "returns error when multiple matches found by id", %{accounts: accounts} do
-      accounts = accounts ++ [%{"id" => 12_345, "username" => "alice2"}]
+      accounts = List.flatten(accounts, [%{"id" => 12_345, "username" => "alice2"}])
 
       assert {:error, "Multiple Stack Overflow accounts found for id 12345"} =
                StackOverflow.filter_by_key(accounts, "12345")
     end
 
     test "returns error when multiple matches found by username", %{accounts: accounts} do
-      accounts = accounts ++ [%{"id" => 99_999, "username" => "alice"}]
+      accounts = List.flatten(accounts, [%{"id" => 99_999, "username" => "alice"}])
 
       assert {:error, "Multiple Stack Overflow accounts found for username alice"} =
                StackOverflow.filter_by_key(accounts, %{"username" => "alice"})

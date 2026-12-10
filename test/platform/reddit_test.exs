@@ -17,11 +17,13 @@ defmodule TableauSocialExtension.Platform.RedditTest do
 
   describe "url_builder/1" do
     test "builds user URL" do
-      assert {:ok, "https://reddit.com/u/testuser"} = Reddit.url_builder(%{"type" => "user", "name" => "testuser"})
+      assert {:ok, "https://reddit.com/u/testuser"} =
+               Reddit.url_builder(%{"type" => "user", "name" => "testuser"})
     end
 
     test "builds subreddit URL" do
-      assert {:ok, "https://reddit.com/r/elixir"} = Reddit.url_builder(%{"type" => "subreddit", "name" => "elixir"})
+      assert {:ok, "https://reddit.com/r/elixir"} =
+               Reddit.url_builder(%{"type" => "subreddit", "name" => "elixir"})
     end
 
     test "returns error for invalid account" do
@@ -31,11 +33,13 @@ defmodule TableauSocialExtension.Platform.RedditTest do
 
   describe "default_link_text/1" do
     test "returns user format" do
-      assert {:ok, "u/testuser"} = Reddit.default_link_text(%{"type" => "user", "name" => "testuser"})
+      assert {:ok, "u/testuser"} =
+               Reddit.default_link_text(%{"type" => "user", "name" => "testuser"})
     end
 
     test "returns subreddit format" do
-      assert {:ok, "r/elixir"} = Reddit.default_link_text(%{"type" => "subreddit", "name" => "elixir"})
+      assert {:ok, "r/elixir"} =
+               Reddit.default_link_text(%{"type" => "subreddit", "name" => "elixir"})
     end
 
     test "returns error for invalid account" do
@@ -55,7 +59,8 @@ defmodule TableauSocialExtension.Platform.RedditTest do
     end
 
     test "parses subreddit account string" do
-      assert {:ok, %{"type" => "subreddit", "name" => "elixir"}} = Reddit.parse_account("r/elixir")
+      assert {:ok, %{"type" => "subreddit", "name" => "elixir"}} =
+               Reddit.parse_account("r/elixir")
     end
 
     test "returns error for malformed string" do
@@ -136,7 +141,7 @@ defmodule TableauSocialExtension.Platform.RedditTest do
     end
 
     test "returns error when multiple matches found by name", %{accounts: accounts} do
-      accounts = accounts ++ [%{"type" => "user", "name" => "alice"}]
+      accounts = List.flatten(accounts, [%{"type" => "user", "name" => "alice"}])
 
       assert {:error, "Multiple Reddit entries found for name alice"} =
                Reddit.filter_by_key(accounts, "alice")

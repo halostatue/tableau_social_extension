@@ -96,7 +96,11 @@ defmodule TableauSocialExtension.Platform.FediverseTest do
 
     test "finds by instance only", %{accounts: accounts} do
       assert {:ok, %{"username" => "bob", "instance" => "pixelfed.social"}} =
-               Fediverse.filter_by_key(accounts, %{"instance" => "pixelfed.social"}, "TestPlatform")
+               Fediverse.filter_by_key(
+                 accounts,
+                 %{"instance" => "pixelfed.social"},
+                 "TestPlatform"
+               )
     end
 
     test "returns error when multiple matches for username", %{accounts: accounts} do

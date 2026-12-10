@@ -154,7 +154,8 @@ defmodule TableauSocialExtension.Platform do
 
   Must not be implemented if `url_template/0` is implemented.
   """
-  @callback url_builder(fields :: %{String.t() => String.t()}) :: {:ok, String.t()} | {:error, String.t()} | :error
+  @callback url_builder(fields :: %{String.t() => String.t()}) ::
+              {:ok, String.t()} | {:error, String.t()} | :error
 
   @doc """
   Optional template string for generating default link text with `{field}` placeholders.
@@ -219,10 +220,12 @@ defmodule TableauSocialExtension.Platform do
         {:ok, Map.new(parsed, fn {k, v} -> {to_string(k), v} end)}
 
       :error ->
-        {:error, "#{platform} handler #{handler.name()} failed to parse account #{inspect(account)}"}
+        {:error,
+         "#{platform} handler #{handler.name()} failed to parse account #{inspect(account)}"}
 
       {:error, reason} ->
-        {:error, "#{platform} handler #{handler.name()} failed to parse account #{inspect(account)}: #{reason}"}
+        {:error,
+         "#{platform} handler #{handler.name()} failed to parse account #{inspect(account)}: #{reason}"}
     end
   end
 
@@ -257,14 +260,16 @@ defmodule TableauSocialExtension.Platform do
     end
   end
 
-  def link_content(content, _platform, _account, _platforms) when is_binary(content) or is_list(content) do
+  def link_content(content, _platform, _account, _platforms)
+      when is_binary(content) or is_list(content) do
     {:ok, content}
   end
 
   @doc false
   @spec substitute_template_fields(String.t(), map()) :: {:ok, String.t()}
   def substitute_template_fields(template, field_map) do
-    {:ok, Enum.reduce(field_map, template, fn {k, v}, url -> String.replace(url, "{#{k}}", v) end)}
+    {:ok,
+     Enum.reduce(field_map, template, fn {k, v}, url -> String.replace(url, "{#{k}}", v) end)}
   end
 
   @doc false
@@ -349,7 +354,8 @@ defmodule TableauSocialExtension.Platform do
         {:ok, url}
 
       :error ->
-        {:error, "#{platform} URL could not be built for account #{inspect(account)} with #{format_mfa(mfa)}"}
+        {:error,
+         "#{platform} URL could not be built for account #{inspect(account)} with #{format_mfa(mfa)}"}
 
       {:error, reason} ->
         {:error,
